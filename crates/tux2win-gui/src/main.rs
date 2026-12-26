@@ -6,7 +6,7 @@ use gtk::prelude::*;
 use libadwaita as adw;
 use window::Tux2WinWindow;
 
-const APP_ID: &str = "io.github.tux2win.App";
+const APP_ID: &str = "io.github.jairojeffersont.tux2win";
 
 fn main() -> gtk::glib::ExitCode {
     let app = adw::Application::builder()
