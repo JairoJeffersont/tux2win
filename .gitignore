@@ -1,0 +1,7 @@
+/target
+**/*.rs.bk
+*.deb
+*.AppImage
+*.iso
+*.img
+.DS_Store

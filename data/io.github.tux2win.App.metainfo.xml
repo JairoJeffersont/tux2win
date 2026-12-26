@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.tux2win.App</id>
+  <name>Tux2Win</name>
+  <summary>Criador nativo de pendrives inicializáveis do Windows 10 e Windows 11</summary>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-or-later</project_license>
+  <description>
+    <p>
+      Tux2Win prepara mídias USB de instalação do Windows 10 e Windows 11 diretamente no Linux,
+      com suporte nativo a UEFI, Secure Boot e divisão automática de imagens WIM maiores que 4 GB.
+    </p>
+  </description>
+  <launchable type="desktop-id">io.github.tux2win.App.desktop</launchable>
+</component>

@@ -1,0 +1,11 @@
+[Desktop Entry]
+Name=Tux2Win
+GenericName=Criador de Mídia de Instalação do Windows
+Comment=Crie pendrives inicializáveis do Windows 10 e Windows 11 com suporte UEFI e Secure Boot
+Exec=tux2win
+Icon=io.github.tux2win.App
+Terminal=false
+Type=Application
+Categories=System;Utility;
+Keywords=Windows;USB;ISO;Boot;UEFI;Rufus;Installer;
+StartupNotify=true

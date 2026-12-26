@@ -1,0 +1,12 @@
+[package]
+name = "tux2win"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+anyhow = "1.0"
+async-channel = "2.3"
+gtk = { package = "gtk4", version = "0.9", features = ["v4_12"] }
+libadwaita = { package = "libadwaita", version = "0.7", features = ["v1_5"] }
+tokio = { version = "1.40", features = ["rt-multi-thread", "sync", "macros"] }
+tux2win-core = { path = "../tux2win-core" }
