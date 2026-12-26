@@ -1,0 +1,9 @@
+[Desktop Entry]
+Name=Tux2Win
+Comment=Create bootable Windows 10/11 USB drives
+Exec=tux2win
+Icon=io.github.tux2win.App
+StartupWMClass=io.github.tux2win.App
+Terminal=false
+Type=Application
+Categories=System;Utility;
