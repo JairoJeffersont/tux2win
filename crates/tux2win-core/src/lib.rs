@@ -201,31 +201,79 @@ pub async fn execute_windows_usb_job(
     let manager = UDisks2ManagerProxy::new(&conn).await?;
 
     let _ = tx.send(ProgressEvent::StageChanged(
-        "Montando imagem ISO do Windows (somente leitura)...".into(),
+        "Preparando imagem ISO do Windows (somente leitura)...".into(),
     ));
-    let iso_file = File::open(&config.iso_path)?;
-    let mut loop_opts = HashMap::new();
-    loop_opts.insert("read-only".to_string(), Value::from(true));
 
-    let loop_obj_path = manager
-        .loop_setup(zbus::zvariant::Fd::from(OwnedFd::from(iso_file)), loop_opts)
-        .await
-        .context("Falha ao montar ISO via UDisks2 Loop")?;
+    let in_flatpak = Path::new("/.flatpak-info").exists();
+    let mut loop_cleanup_info: Option<(UDisks2FilesystemProxy<'_>, OwnedObjectPath)> = None;
+    let mut temp_iso_dir: Option<PathBuf> = None;
 
-    let iso_fs = UDisks2FilesystemProxy::builder(&conn)
-        .path(&loop_obj_path)?
-        .build()
-        .await?;
+    let iso_mount_point: String = if !in_flatpak {
+        let iso_file = File::open(&config.iso_path)?;
+        let mut loop_opts = HashMap::new();
+        loop_opts.insert("read-only".to_string(), Value::from(true));
 
-    let mut mount_opts = HashMap::new();
-    mount_opts.insert("options".to_string(), Value::from("ro"));
-    let iso_mount_point = iso_fs.mount(mount_opts).await?;
-    let _ = tx.send(ProgressEvent::Log(format!("ISO montada em {}", iso_mount_point)));
+        let loop_obj_path = manager
+            .loop_setup(zbus::zvariant::Fd::from(OwnedFd::from(iso_file)), loop_opts)
+            .await
+            .context("Falha ao montar ISO via UDisks2 Loop")?;
+
+        let iso_fs = UDisks2FilesystemProxy::builder(&conn)
+            .path(&loop_obj_path)?
+            .build()
+            .await?;
+
+        let mut mount_opts = HashMap::new();
+        mount_opts.insert("options".to_string(), Value::from("ro"));
+        let mnt = iso_fs.mount(mount_opts).await?;
+        let _ = tx.send(ProgressEvent::Log(format!("ISO montada em {}", mnt)));
+        loop_cleanup_info = Some((iso_fs, loop_obj_path));
+        mnt
+    } else {
+        let extract_dir = std::env::temp_dir().join(format!("tux2win-iso-{}", std::process::id()));
+        if extract_dir.exists() {
+            let _ = std::fs::remove_dir_all(&extract_dir);
+        }
+        std::fs::create_dir_all(&extract_dir)
+            .context("Falha ao criar diretório temporário para extrair a ISO")?;
+
+        let _ = tx.send(ProgressEvent::Log(
+            "Extraindo conteúdo da ISO via 7z (modo sandbox Flatpak)...".into(),
+        ));
+
+        let iso_path_clone = config.iso_path.clone();
+        let extract_dir_clone = extract_dir.clone();
+        let output = tokio::task::spawn_blocking(move || {
+            std::process::Command::new("7z")
+                .arg("x")
+                .arg("-y")
+                .arg(format!("-o{}", extract_dir_clone.display()))
+                .arg(&iso_path_clone)
+                .output()
+        })
+        .await?
+        .context("Falha ao executar 7z para ler a imagem ISO")?;
+
+        if !output.status.success() {
+            let _ = std::fs::remove_dir_all(&extract_dir);
+            let stderr = String::from_utf8_lossy(&output.stderr);
+            bail!("Falha ao extrair ISO com 7z: {}", stderr.trim());
+        }
+
+        let mnt = extract_dir.to_string_lossy().to_string();
+        temp_iso_dir = Some(extract_dir);
+        mnt
+    };
 
     let cleanup_loop = async {
-        let _ = iso_fs.unmount(HashMap::new()).await;
-        if let Ok(loop_proxy) = UDisks2LoopProxy::builder(&conn).path(&loop_obj_path)?.build().await {
-            let _ = loop_proxy.delete(HashMap::new()).await;
+        if let Some((iso_fs, loop_obj_path)) = loop_cleanup_info {
+            let _ = iso_fs.unmount(HashMap::new()).await;
+            if let Ok(loop_proxy) = UDisks2LoopProxy::builder(&conn).path(&loop_obj_path)?.build().await {
+                let _ = loop_proxy.delete(HashMap::new()).await;
+            }
+        }
+        if let Some(dir) = temp_iso_dir {
+            let _ = std::fs::remove_dir_all(dir);
         }
         Ok::<(), anyhow::Error>(())
     };
