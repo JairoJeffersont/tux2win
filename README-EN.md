@@ -32,20 +32,39 @@ Linux users know that writing a modern Windows 10 or Windows 11 ISO with `dd`, E
 
 ## 📥 Quick Install
 
-Download the latest version from the [**Releases**](https://github.com/JairoJeffersont/tux2win/releases) page:
+### Debian, Ubuntu, Linux Mint and derivatives (via APT repository — Recommended)
 
-### Debian, Ubuntu, Linux Mint and derivatives (`.deb`)
+Add the official signed repository to install **Tux2Win** and receive automatic system updates (`sudo apt update && sudo apt upgrade`):
 
 ```bash
-sudo apt install ./tux2win_0.1.0_amd64.deb
+sudo mkdir -p /usr/share/keyrings
+curl -fsSL https://jairojeffersont.github.io/tux2win/tux2win-archive-keyring.gpg | sudo gpg --dearmor -o /usr/share/keyrings/tux2win.gpg
+echo "deb [arch=amd64 signed-by=/usr/share/keyrings/tux2win.gpg] https://jairojeffersont.github.io/tux2win ./" | sudo tee /etc/apt/sources.list.d/tux2win.list
+sudo apt update && sudo apt install -y tux2win
 ```
-Then just open **Tux2Win** from your system's application menu or run `tux2win` in the terminal.
+
+> **Tip:** If you need to create USB drives for older computers in **Legacy BIOS / MBR** mode, also install the GRUB modules:
+> ```bash
+> sudo apt install -y grub-pc-bin
+> ```
+
+Then simply open **Tux2Win** from your system's application menu or run `tux2win` in the terminal.
+
+### Manual installation (`.deb`)
+
+If you prefer to download the package directly from the [**Releases**](https://github.com/JairoJeffersont/tux2win/releases) page:
+
+```bash
+sudo apt install ./tux2win_0.1.1_amd64.deb
+```
 
 ### Any Linux distribution (`.AppImage`)
 
+Download the `.AppImage` from the [**Releases**](https://github.com/JairoJeffersont/tux2win/releases) page:
+
 ```bash
-chmod +x Tux2Win-0.1.0-x86_64.AppImage
-./Tux2Win-0.1.0-x86_64.AppImage
+chmod +x Tux2Win-0.1.1-x86_64.AppImage
+./Tux2Win-0.1.1-x86_64.AppImage
 ```
 
 > **Note for AppImage users:** Make sure the required system utilities are installed on your distribution (`udisks2`, `dosfstools`, `ntfs-3g`, `wimtools` and `grub-pc-bin`). On Debian/Ubuntu:
