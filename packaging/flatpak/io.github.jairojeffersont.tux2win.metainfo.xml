@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.jairojeffersont.tux2win</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>MIT</project_license>
+  <name>Tux2Win</name>
+  <summary>Create bootable Windows 10/11 USB drives on Linux</summary>
+  <description>
+    <p>
+      Tux2Win is a native GTK4 and libadwaita utility for Linux designed to create
+      bootable Windows 10 and Windows 11 installation USB drives with full support
+      for modern UEFI/Secure Boot systems as well as legacy BIOS computers.
+    </p>
+    <ul>
+      <li>UEFI + Secure Boot mode: GPT partition table with FAT32 and automatic install.wim splitting (.swm) via wimlib</li>
+      <li>Legacy BIOS mode: MBR partition table with NTFS and GRUB chainloading to bootmgr</li>
+      <li>Built-in safety checks to prevent accidental writes to internal NVMe/SATA drives</li>
+      <li>Optional post-write SHA-256 file integrity verification</li>
+      <li>Bilingual interface (English and Portuguese) with adaptive light/dark theme</li>
+    </ul>
+  </description>
+  <launchable type="desktop-id">io.github.jairojeffersont.tux2win.desktop</launchable>
+  <url type="homepage">https://github.com/JairoJeffersont/tux2win</url>
+  <url type="bugtracker">https://github.com/JairoJeffersont/tux2win/issues</url>
+  <developer id="io.github.jairojeffersont">
+    <name>Jairo Jefferson</name>
+  </developer>
+  <screenshots>
+    <screenshot type="default">
+      <caption>Tux2Win main window</caption>
+      <image>https://raw.githubusercontent.com/JairoJeffersont/tux2win/main/docs/screenshot.png</image>
+    </screenshot>
+  </screenshots>
+  <releases>
+    <release version="0.1.0" date="2026-12-26">
+      <description>
+        <p>Initial release with UEFI/Secure Boot (GPT/FAT32 + WIM split) and Legacy BIOS (MBR/NTFS) support.</p>
+      </description>
+    </release>
+  </releases>
+  <content_rating type="oars-1.1" />
+</component>
