@@ -1,0 +1,15 @@
+Package: tux2win
+Version: 0.1.0
+Architecture: amd64
+Maintainer: Jairo <jairo@localhost>
+Depends: libc6, libgtk-4-1, libadwaita-1-0, udisks2, dosfstools, ntfs-3g, wimtools, grub2-common, grub-pc-bin
+Filename: pool/main/tux2win_0.1.0_amd64.deb
+Size: 965484
+MD5sum: 29fc4ea05a5c80d10f2cc0037e7daa42
+SHA1: 0b9f8a0bc663cecc34efafa48035a9f1ba93c681
+SHA256: 7bd0fb024d36f12db75cd625447cbbfabaedf6a34d9d158bdd64b46c621b31e8
+Section: utils
+Priority: optional
+Description: Windows 10/11 Bootable USB Creator for Linux
+ Native GTK4/libadwaita utility to create bootable Windows USB drives supporting both UEFI/Secure Boot (GPT/FAT32 + .swm) and BIOS Legacy (MBR/NTFS).
+
